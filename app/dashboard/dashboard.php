@@ -64,7 +64,7 @@
             <h1>Dashboard</h1>
             <p>Resumen de la actividad reciente de tu empresa.</p>
         </div>
-
+ 
         <div class="dashboard-grid">
             <div class="stat-card">
                 <h3>Total de Clientes</h3>
@@ -84,17 +84,17 @@
             </div>
         </div>
 
-        <div class="card">
+        <div class="card" style="margin-top: 25px;">
             <h2>Ingresos de la Última Semana</h2>
             <canvas id="graficoIngresos"></canvas>
         </div>
 
         <div class="dashboard-grid">
-            <div class="card">
+            <div class="card" style="margin-bottom: 0;">
                 <h2>Top 5 Clientes (por Nº Facturas)</h2>
                 <canvas id="graficoTopClientes"></canvas>
             </div>
-            <div class="card">
+            <div class="card" style="margin-bottom: 0;">
                 <h2>Top 5 Servicios Contratados</h2>
                 <canvas id="graficoTopServicios"></canvas>
             </div>

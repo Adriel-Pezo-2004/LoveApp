@@ -8,96 +8,86 @@
         :root {
             --primary: #e40047;
             --primary-dark: #b80039;
-            --light: #ffffff;
-            --bg: #f5f5f7;
-            --text: #333;
-            --shadow: rgba(0,0,0,0.1);
+            --gray-light: #f5f5f5;
+            --gray-border: #e0e0e0;
+            --text-dark: #222;
         }
-
         body {
-            font-family: "Segoe UI", sans-serif;
-            background: var(--bg);
             margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: var(--text-dark);
         }
-
         .container {
-            padding: 20px;
+            padding: 30px;
+            max-width: 1200px;
+            margin: auto;
+        }
+        h1, h2 {
+            font-size: 38px;
+            margin-bottom: 20px;A
+        }
+        h2 {
+            font-size: 24px;
         }
         .main-content {
-            margin-left: 250px; /* Ancho del sidebar */
-        }
-
-        .card {
-            background: var(--light);
+            margin-left: 250px;
             padding: 20px;
-            border-radius: 12px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid var(--gray-border);
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.05);
             margin-bottom: 25px;
-            box-shadow: 0 4px 15px var(--shadow);
         }
-
-        h2 {
-            color: var(--primary);
-            margin-top: 0;
+        .btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            width: auto;
+            display: inline-block;
         }
-
-        input, button {
+        .btn:hover {
+            opacity: .85;
+        }
+        input {
             width: 100%;
             padding: 10px;
-            margin: 8px 0;
             border-radius: 8px;
-            border: 1px solid #ccc;
-            font-size: 15px;
+            border: 1px solid var(--gray-border);
+            margin-bottom: 12px;
             box-sizing: border-box;
         }
-
-        input:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 5px rgba(228, 0, 71, 0.3);
-        }
-
-        button {
-            background: var(--primary);
-            border: none;
-            color: var(--light);
-            cursor: pointer;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        button:hover {
-            background: var(--primary-dark);
-        }
-
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
+            margin-top: 10px;
         }
-
-        th {
-            background: var(--primary);
-            color: var(--light);
+        th, td {
             padding: 10px;
             text-align: left;
+            border-bottom: 1px solid var(--gray-border);
         }
-
-        td {
-            border-bottom: 1px solid #ddd;
-            padding: 10px;
+        th {
+            background: var(--gray-light);
+            font-weight: bold;
         }
-
-        tr:hover td {
-            background: #ffe6ef;
-        }
-
         pre {
             background: #fafafa;
             padding: 12px;
             border-radius: 8px;
             border: 1px solid #ddd;
             overflow: auto;
-            white-space: pre-wrap;
+        }
+        @media (max-width: 768px) {
+            .main-content { margin-left: 0; }
+            .sidebar { display: none; }
         }
     </style>
 </head>
@@ -108,21 +98,21 @@
 <main class="main-content">
 <div class="container">
     
-    <h1>Gestión de Clientes</h1>
+    <h1>Clientes</h1>
 
     <!-- CREAR CLIENTE -->
     <div class="card">
         <h2>Crear Nuevo Cliente</h2>
         <input type="text" id="crearRuc" placeholder="RUC del Cliente">
         <input type="text" id="crearRazonSocial" placeholder="Razón Social">
-        <button onclick="crearCliente()">Crear Cliente</button>
+        <button class="btn" onclick="crearCliente()">Crear Cliente</button>
         <pre id="resultadoCrear"></pre>
     </div>
 
     <!-- LISTAR CLIENTES -->
     <div class="card">
         <h2>Listar Clientes</h2>
-        <button onclick="listarClientes()">Cargar Todos los Clientes</button>
+        <button class="btn" onclick="listarClientes()">Cargar Todos los Clientes</button>
         <table id="tablaClientes">
             <thead>
                 <tr>
@@ -138,7 +128,7 @@
     <div class="card">
         <h2>Buscar Cliente por RUC</h2>
         <input type="text" id="buscarRuc" placeholder="RUC del cliente">
-        <button onclick="buscarCliente()">Buscar</button>
+        <button class="btn" onclick="buscarCliente()">Buscar</button>
         <pre id="resultadoBusqueda"></pre>
     </div>
 
@@ -147,7 +137,7 @@
         <h2>Actualizar Razón Social</h2>
         <input type="text" id="actualizarRuc" placeholder="RUC del cliente a actualizar">
         <input type="text" id="nuevaRazonSocial" placeholder="Nueva Razón Social">
-        <button onclick="actualizarCliente()">Actualizar</button>
+        <button class="btn" onclick="actualizarCliente()">Actualizar</button>
         <pre id="resultadoActualizar"></pre>
     </div>
 
@@ -155,7 +145,7 @@
     <div class="card">
         <h2>Eliminar Cliente</h2>
         <input type="text" id="eliminarRuc" placeholder="RUC del cliente a eliminar">
-        <button onclick="eliminarCliente()">Eliminar</button>
+        <button class="btn" onclick="eliminarCliente()">Eliminar</button>
         <pre id="resultadoEliminar"></pre>
     </div>
 
@@ -237,16 +227,22 @@ function actualizarCliente() {
 }
 
 function eliminarCliente() {
-    const resultadoEl = document.getElementById("resultadoEliminar");
-    const body = {
-        ruc_cliente: document.getElementById("eliminarRuc").value
-    };
-    fetchAPI(API_URL, { method: 'DELETE', body: JSON.stringify(body) })
-        .then(data => {
-            resultadoEl.textContent = JSON.stringify(data, null, 2);
-            listarClientes();
-        })
-        .catch(error => resultadoEl.textContent = `Error: ${error.message}`);
+    const ruc = document.getElementById("eliminarRuc").value;
+    if (!ruc) {
+        alert("Por favor, ingrese el RUC del cliente a eliminar.");
+        return;
+    }
+
+    if (confirm(`¿Estás seguro de que deseas eliminar al cliente con RUC ${ruc}?`)) {
+        const resultadoEl = document.getElementById("resultadoEliminar");
+        const body = { ruc_cliente: ruc };
+        fetchAPI(API_URL, { method: 'DELETE', body: JSON.stringify(body) })
+            .then(data => {
+                resultadoEl.textContent = JSON.stringify(data, null, 2);
+                listarClientes();
+            })
+            .catch(error => resultadoEl.textContent = `Error: ${error.message}`);
+    }
 }
 </script>
 

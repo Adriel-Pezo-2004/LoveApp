@@ -4,7 +4,8 @@
     "require": {
         "zircote/swagger-php": "^5.5",
         "apitoolkit/apitoolkit-slim": "*",
-        "firebase/php-jwt": "*"
+        "firebase/php-jwt": "*",
+        "tecnickcom/tcpdf": "^6.10"
     },
     "config": {
         "allow-plugins": {

@@ -1,33 +1,4 @@
 <?php
-/**
- * @OA\PathItem(
- *     path="/api/login.php",
- *     @OA\Post(
- *         summary="Iniciar sesión para una empresa",
- *         tags={"Autenticación"},
- *         @OA\RequestBody(
- *             required=true,
- *             description="Credenciales para iniciar sesión",
- *             @OA\JsonContent(
- *                 required={"nombre_empresa"},
- *                 @OA\Property(property="nombre_empresa", type="string", example="Mi Gran Empresa S.A.C.")
- *             )
- *         ),
- *         @OA\Response(
- *             response=200,
- *             description="Login exitoso, devuelve un token JWT.",
- *             @OA\JsonContent(
- *                 @OA\Property(property="message", type="string", example="Login exitoso."),
- *                 @OA\Property(property="jwt", type="string", example="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...")
- *             )
- *         ),
- *         @OA\Response(
- *             response=401,
- *             description="Login fallido. Credenciales incorrectas."
- *         )
- *     )
- * )
- */
 
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");

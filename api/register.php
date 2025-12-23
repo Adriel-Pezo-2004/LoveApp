@@ -1,35 +1,4 @@
 <?php
-/**
- * @OA\PathItem(
- *     path="/api/register.php",
- *     @OA\Post(
- *         summary="Registrar una nueva empresa",
- *         tags={"Autenticación"},
- *         @OA\RequestBody(
- *             required=true,
- *             description="Datos para registrar una nueva empresa",
- *             @OA\JsonContent(
- *                 required={"ruc_empresa", "nombre_empresa", "password"},
- *                 @OA\Property(property="ruc_empresa", type="string", example="20100070002"),
- *                 @OA\Property(property="nombre_empresa", type="string", example="Mi Nueva Empresa S.A.C."),
- *                 @OA\Property(property="password", type="string", format="password", example="micontraseña123")
- *             )
- *         ),
- *         @OA\Response(
- *             response=201,
- *             description="Empresa registrada exitosamente."
- *         ),
- *         @OA\Response(
- *             response=400,
- *             description="Datos de entrada inválidos."
- *         ),
- *         @OA\Response(
- *             response=500,
- *             description="Error al registrar la empresa."
- *         )
- *     )
- * )
- */
 
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");

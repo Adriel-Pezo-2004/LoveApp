@@ -36,7 +36,7 @@ $API_URL = "http://localhost/loveapp/api/servicios.php";
         padding: 25px;
         border: 1px solid var(--gray-border);
         box-shadow: 0px 2px 5px rgba(0,0,0,0.05);
-        margin-bottom: 25px;
+        margin-bottom: 30px;
     }
     .header {
         display: flex;
@@ -61,7 +61,7 @@ $API_URL = "http://localhost/loveapp/api/servicios.php";
         padding: 10px;
         border-radius: 8px;
         border: 1px solid var(--gray-border);
-        margin-bottom: 12px;
+        margin-bottom: 15px;
     }
     table {
         width: 100%;
@@ -84,10 +84,24 @@ $API_URL = "http://localhost/loveapp/api/servicios.php";
         border: 1px solid #ddd;
         overflow: auto;
     }
+    .main-content {
+        margin-left: 250px;
+        padding: 20px;
+    }
+    @media (max-width: 768px) {
+        .main-content {
+            margin-left: 0;
+        }
+        .sidebar {
+            display: none;
+        }
+    }
 </style>
 </head>
 
 <body>
+<?php include '../sidebar.php'; ?>
+<main class="main-content">
 <div class="container">
 
 <h1>Servicios</h1>
@@ -158,7 +172,7 @@ $API_URL = "http://localhost/loveapp/api/servicios.php";
 </div>
 
 </div>
-
+</main>
 <script>
 // Pasamos la URL desde PHP a JS
 const API_URL = "<?php echo $API_URL; ?>";
@@ -232,17 +246,26 @@ function actualizarPrecio() {
 }
 
 function eliminarServicio() {
-    let body = { codigo_servicio: eliminarCodigo.value };
+    const codigo = document.getElementById("eliminarCodigo").value;
+    if (!codigo) {
+        alert("Por favor, ingrese el código del servicio a eliminar.");
+        return;
+    }
 
-    fetch(API_URL, {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body)
-    })
-    .then(r => r.json())
-    .then(data => {
-        resultadoEliminar.textContent = JSON.stringify(data, null, 2);
-    });
+    if (confirm(`¿Estás seguro de que deseas eliminar el servicio con código ${codigo}?`)) {
+        let body = { codigo_servicio: codigo };
+
+        fetch(API_URL, {
+            method: "DELETE",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body)
+        })
+        .then(r => r.json())
+        .then(data => {
+            resultadoEliminar.textContent = JSON.stringify(data, null, 2);
+            listarServicios(); // Recargar la lista
+        });
+    }
 }
 </script>
 
